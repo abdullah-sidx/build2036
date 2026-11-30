@@ -5,6 +5,9 @@ Run:  streamlit run app.py
 
 from __future__ import annotations
 
+from collections.abc import Callable
+import inspect
+
 import pandas as pd
 import streamlit as st
 
@@ -16,6 +19,13 @@ import voice
 st.set_page_config(page_title="Mandi Mitra", page_icon="🌾", layout="centered")
 
 DEMO_QUESTION = "मैं हातोद से हूँ, 20 क्विंटल सोयाबीन है, कहाँ बेचूँ?"
+
+
+def _stretch_width(widget: Callable[..., object]) -> dict[str, str | bool]:
+    width = inspect.signature(widget).parameters.get("width")
+    if width and isinstance(width.default, str):
+        return {"width": "stretch"}
+    return {"use_container_width": True}
 
 
 @st.cache_data(ttl=120, show_spinner=False)
@@ -67,7 +77,7 @@ else:  # very old Streamlit
 typed = st.text_input("या यहाँ लिखिए", value=DEMO_QUESTION)
 photo = st.file_uploader("📷 फसल की फोटो (वैकल्पिक)", type=["jpg", "jpeg", "png"])
 
-if st.button("पूछिए", type="primary", width="stretch"):
+if st.button("पूछिए", type="primary", **_stretch_width(st.button)):
     question = (typed or "").strip()
     stt_note = None
 
@@ -117,7 +127,7 @@ if st.button("पूछिए", type="primary", width="stretch"):
             ["mandi", "modal_price", "distance_km", "transport_per_qtl", "net_per_qtl", "total_net_rs"]
         ]
         frame.columns = ["मंडी", "भाव ₹/क्विंटल", "दूरी किमी", "ट्रांसपोर्ट ₹", "हाथ में ₹/क्विंटल", "कुल ₹"]
-        st.dataframe(frame, hide_index=True, width="stretch")
+        st.dataframe(frame, hide_index=True, **_stretch_width(st.dataframe))
         msp_text = (
             f"MSP ₹{price_result['msp']:,}/क्विंटल ({price_result['msp_meta']['season']})"
             if price_result.get("msp")
