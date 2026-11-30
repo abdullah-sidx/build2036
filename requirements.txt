@@ -1,0 +1,20 @@
+# Core agent
+anthropic>=0.69
+
+# UI - st.audio_input landed in Streamlit 1.40, so do not go below it
+streamlit>=1.42
+pandas>=2.0
+
+# Price data
+requests>=2.31
+
+# Voice - faster-whisper bundles pyav, so no system ffmpeg is needed
+faster-whisper>=1.0
+gTTS>=2.5
+# gTTS 2.5.4 declares click<8.2 and faster-whisper pulls a newer click; pin it
+click<8.2
+
+# WhatsApp webhook
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9

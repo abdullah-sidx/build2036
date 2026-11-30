@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# generated: price cache and cached TTS audio
+data/cache/
